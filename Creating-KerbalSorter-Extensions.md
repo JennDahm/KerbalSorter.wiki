@@ -33,7 +33,7 @@ Additionally, definitions in ConfigNode files can be modified through ModuleMana
 }
 ```
 
-If you define them programmatically, you'll want to use `KerbalSorter.SortButtonDef` and `KerbalSorter.SortBarDef` for defining sort buttons and sort bars, respectively. This is not the recommended way of defining buttons or bars because no other extension can modify or use your buttons or bars.
+If you define them programmatically, you'll want to use **`KerbalSorter.SortButtonDef`** and **`KerbalSorter.SortBarDef`** for defining sort buttons and sort bars, respectively. This is not the recommended way of defining buttons or bars because no other extension can modify or use your buttons or bars.
 
 ## Custom Comparison Functions
 The comparison functions are the heart of any sort bar. If you want to add new sorting functionality, you need to create a comparison function. Luckily, these are easy to make. Comparison functions have the following definition:
@@ -46,3 +46,17 @@ There is nothing special that you have to do for KerbalSorter to find your funct
 
 ## Custom GUI
 This is the most involved part of any extension. You can create new buttons and modify existing sort bars without getting into this, but if you want a new sort bar in a new location (or an existing sort bar in a new location), you're going to have to hook into the KSP UI.
+
+### Bare Necessities
+First, you'll need to know how to load buttons and bars from ConfigNode files, presuming you chose to go that route. The **`KerbalSorter.ButtonAndBarLoader`** class does this for you on KSP start up. All you need to do is query it with the name of the button or bar that you want to load. If you defined your bar with all its buttons in a ConfigNode file, all you need to do is ask the `ButtonAndBarLoader` class for your bar -- no need to touch the buttons.
+
+Next, you'll need to learn how to create a Sort Bar instance. **`KerbalSorter.SortBar`** is a pre-made graphical interface that will display all the buttons of your sort bar, take user input, and notify you when you need to re-sort after a user presses a button. Add it as a component to your MonoBehavior or Part, then give it sort bar definition and a sorting delegate, and it will handle the rest.
+
+Next, you'll want to create a class that inherits from **`KerbalSorter.Roster<T>`**. This class will represent whatever list you're trying to sort. `T` represents whatever object is actually in the list, and the `GetKerbal()` method should take that and return a `ProtoCrewMember` object, which is what is actually compared. The `Sort()` function is already implemented for you, and it works as a sorting delegate for `SortBar`.
+
+Finally, you'll want to handle loading, saving, and changing bar states. The **`KerbalSorter.KerbalSorterStates`** class will handle the saving and loading for you, but you'll have to give it a state to save and ask it for the state it's loaded. You can do that via the `SetSortBarState()`, `GetSortBarState()`, and `IsSortBarStateStored()` methods. You can also listen for changes to a named state by subscribing to the `SortBarStateChanged` event. You can get and set the state of a `SortBar` by using its `GetState()` and `SetState()` methods, and you can listen for it to change by subscribing to its `StateChanged` event.
+
+### Other Considerations
+Keep in mind that if you define your buttons and bars via ConfigNode files, others may change them. You shouldn't make any assumptions about the contents of the button or bar definitions.
+
+If you need to re-sort the list you have for whatever, you can call the `SortRoster()` method of `SortBar`.
