@@ -17,24 +17,26 @@ Each sort button is defined with a `SORTBUTTON` node. This contains its name and
 
 Here is the definition of the ByName button within this mod:
 
-    SORTBUTTON {
-      name = ByName
-      STATE {
-        iconLoc   = KerbalSorter/Images/SortName
-        hoverText = Sort by Name
-        comparer  = KerbalSorter.StandardKerbalComparers.None
-      }
-      STATE {
-        iconLoc   = KerbalSorter/Images/SortNameAsc
-        hoverText = Sort by Name, Ascending
-        comparer  = KerbalSorter.StandardKerbalComparers.NameAscending
-      }
-      STATE {
-        iconLoc   = KerbalSorter/Images/SortNameDes
-        hoverText = Sort by Name, Descending
-        comparer  = KerbalSorter.StandardKerbalComparers.NameDescending
-      }
-    }
+```
+SORTBUTTON {
+  name = ByName
+  STATE {
+    iconLoc   = KerbalSorter/Images/SortName
+    hoverText = Sort by Name
+    comparer  = KerbalSorter.StandardKerbalComparers.None
+  }
+  STATE {
+    iconLoc   = KerbalSorter/Images/SortNameAsc
+    hoverText = Sort by Name, Ascending
+    comparer  = KerbalSorter.StandardKerbalComparers.NameAscending
+  }
+  STATE {
+    iconLoc   = KerbalSorter/Images/SortNameDes
+    hoverText = Sort by Name, Descending
+    comparer  = KerbalSorter.StandardKerbalComparers.NameDescending
+  }
+}
+```
 
 ##Sort Bar Definitions
 Each sort bar is defined by a `SORTBAR` node. This contains its name, the buttons that appear in it, and the default comparer. Each button that appears in a sort bar defined this way must have been defined using the ConfigNode format, as above.
@@ -48,16 +50,18 @@ The default comparer is the first comparison to be made when sorting a list, reg
 
 Here is the definition of the Applicants sort bar within this mod:
 
-    SORTBAR {
-      name = Applicants
-      defaultComparer = KerbalSorter.StandardKerbalComparers.DefaultApplicant
-      BUTTON {
-        name = ByName
-      }
-      BUTTON {
-        name = ByClass
-      }
-      BUTTON {
-        name = ByGender
-      }
-    }
+```
+SORTBAR {
+  name = Applicants
+  defaultComparer = KerbalSorter.StandardKerbalComparers.DefaultApplicant
+  BUTTON {
+    name = ByName
+  }
+  BUTTON {
+    name = ByClass
+  }
+  BUTTON {
+    name = ByGender
+  }
+}
+```
